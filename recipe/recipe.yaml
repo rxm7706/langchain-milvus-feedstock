@@ -9,11 +9,11 @@ package:
   version: ${{ version }}
 
 source:
-  url: https://pypi.org/packages/source/l/langchain-milvus/langchain_milvus-${{ version }}.tar.gz
+  url: https://files.pythonhosted.org/packages/source/l/langchain-milvus/langchain_milvus-${{ version }}.tar.gz
   sha256: 5fd962874bd0fec1dfd87513610807fcf7abf8c1ec8a868819c0b02483c9708f
 
 build:
-  number: 0
+  number: 1
   noarch: python
   script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
 
@@ -29,13 +29,13 @@ requirements:
     - milvus-lite >=3.1.0,<4.0
 
 tests:
-  - python:
-      imports:
-        - langchain_milvus
-      pip_check: true
-      python_version:
-        - ${{ python_min }}.*
-        - "*"
+- python:
+    imports:
+      - langchain_milvus
+    pip_check: true
+    python_version:
+      - ${{ python_min }}.*
+      - "*"
 
 about:
   homepage: https://pypi.org/project/langchain-milvus/
@@ -54,5 +54,5 @@ about:
 
 extra:
   recipe-maintainers:
-    - pb01ka
     - rxm7706
+    - pb01ka
